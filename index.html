@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Peeve™ Glove – Less Mess. More Love.</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --yellow: #FFD23F; --black: #121212; --charcoal: #1F2937;
+    --lightgrey: #F2F2F2; --midgrey: #D1D5DB; --darkgrey: #555;
+    --green: #2DBE60; --red: #E63946; --white: #fff;
+    --font: 'Poppins', sans-serif;
+    --radius: 12px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--white); color: var(--black); overflow-x: hidden; line-height: 1.5; }
+
+  /* ── COUNTDOWN BAR ── */
+  .countdown-bar {
+    background: var(--black); color: var(--white);
+    text-align: center; padding: 11px 16px;
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    flex-wrap: wrap; letter-spacing: .02em;
+  }
+  .countdown-bar .label { color: var(--yellow); font-weight: 700; }
+  .countdown-bar .timer { display: inline-flex; gap: 4px; align-items: center; font-family: 'Courier New', monospace; font-weight: 700; }
+  .countdown-bar .unit { background: var(--yellow); color: var(--black); padding: 3px 7px; border-radius: 4px; min-width: 32px; display: inline-block; text-align: center; }
+  .countdown-bar .colon { color: var(--yellow); font-weight: 800; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; padding: 18px 32px;
+    border-bottom: 1px solid #ebebeb;
+    position: sticky; top: 0; z-index: 90;
+  }
+  .nav-left { display: flex; align-items: center; gap: 24px; }
+  .menu-btn { background: none; border: none; cursor: pointer; font-size: 22px; padding: 4px; }
+  .nav-text-links { display: flex; gap: 20px; }
+  .nav-text-links a { color: #666; text-decoration: none; font-size: 13px; font-weight: 500; transition: color .2s; }
+  .nav-text-links a:hover { color: var(--black); }
+  .logo {
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none; justify-self: center;
+  }
+  .logo-icon {
+    background: var(--yellow); border-radius: 50%;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .logo-text { font-weight: 800; font-size: 18px; color: var(--black); letter-spacing: -.01em; }
+  .logo-text sup { font-size: 9px; font-weight: 600; color: #888; vertical-align: super; }
+  .nav-right { display: flex; align-items: center; gap: 18px; justify-content: flex-end; }
+  .nav-icon { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--black); padding: 4px; transition: opacity .2s; }
+  .nav-icon:hover { opacity: .6; }
+  .cart-icon { position: relative; }
+  .cart-count {
+    position: absolute; top: -4px; right: -8px;
+    background: var(--yellow); color: var(--black);
+    border-radius: 50%; width: 18px; height: 18px;
+    font-size: 10px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── MAIN PRODUCT SECTION ── */
+  .product-section {
+    max-width: 1280px; margin: 0 auto;
+    padding: 32px 32px 64px;
+    display: grid; grid-template-columns: 1.15fr 1fr;
+    gap: 56px; align-items: flex-start;
+  }
+
+  /* GALLERY */
+  .gallery { position: sticky; top: 110px; }
+  .gallery-main {
+    background: var(--lightgrey);
+    border-radius: 16px; overflow: hidden;
+    aspect-ratio: 1/1;
+    position: relative; margin-bottom: 12px;
+  }
+  .gallery-main img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .3s ease;
+  }
+  .gallery-main img:hover { transform: scale(1.03); }
+  .gallery-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--black); color: var(--white);
+    font-size: 11px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; padding: 7px 14px; border-radius: 100px;
+  }
+  .gallery-guarantee {
+    position: absolute; top: 16px; right: 16px;
+    width: 78px; height: 78px;
+    background: var(--white); border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+    border: 2px dashed var(--black);
+    text-align: center; padding: 4px;
+  }
+  .gallery-guarantee .num { font-size: 22px; font-weight: 900; line-height: 1; }
+  .gallery-guarantee .lbl { font-size: 8px; font-weight: 700; letter-spacing: .05em; }
+  .gallery-thumbs {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  }
+  .gallery-thumb {
+    aspect-ratio: 1/1; border-radius: 8px; overflow: hidden;
+    cursor: pointer; border: 2px solid transparent;
+    background: var(--lightgrey);
+    transition: border-color .2s;
+  }
+  .gallery-thumb.active { border-color: var(--black); }
+  .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .counter { font-size: 12px; color: #888; text-align: center; margin-top: 12px; font-weight: 500; }
+
+  /* PRODUCT INFO */
+  .product-info { padding-top: 8px; }
+  .stars-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 8px; font-size: 13px; color: #666;
+  }
+  .stars { color: var(--yellow); font-size: 16px; letter-spacing: 1px; }
+  .product-title {
+    font-size: 32px; font-weight: 800;
+    letter-spacing: -.02em; line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .trophy-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #FFE89C 0%, var(--yellow) 100%);
+    color: var(--black); padding: 8px 16px;
+    border-radius: 100px; font-size: 13px; font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .feature-list {
+    list-style: none; margin: 20px 0;
+    padding: 20px 0; border-top: 1px solid #ebebeb; border-bottom: 1px solid #ebebeb;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .feature-list li {
+    font-size: 14px; color: #333; font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .feature-list li::before {
+    content: '✓'; flex-shrink: 0;
+    background: var(--yellow); color: var(--black);
+    width: 20px; height: 20px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+  }
+  .shipping-line {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: #444; font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .shipping-line .globe { font-size: 18px; }
+  .scarcity {
+    background: #FFE9E9; color: var(--red);
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-bottom: 16px;
+  }
+  .scarcity::before { content: '🔥'; }
+
+  /* PRICING TIERS */
+  .pricing-tiers {
+    display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .tier {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px; padding: 16px 20px;
+    cursor: pointer; transition: all .2s;
+    position: relative;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
+  }
+  .tier:hover { border-color: #999; }
+  .tier.selected { border-color: var(--black); background: #FFFBEC; box-shadow: 0 0 0 1px var(--black) inset; }
+  .tier-radio {
+    width: 22px; height: 22px; border: 2px solid #ccc;
+    border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .2s;
+  }
+  .tier.selected .tier-radio { border-color: var(--black); }
+  .tier.selected .tier-radio::after {
+    content: ''; width: 10px; height: 10px;
+    background: var(--black); border-radius: 50%;
+  }
+  .tier-content {}
+  .tier-name { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+  .tier-bonus { font-size: 12px; color: #666; display: flex; align-items: center; gap: 5px; }
+  .tier-price { text-align: right; }
+  .tier-current { font-size: 22px; font-weight: 800; line-height: 1; }
+  .tier-old { font-size: 13px; color: #999; text-decoration: line-through; margin-top: 3px; }
+  .tier-tag {
+    position: absolute; top: -10px; right: 16px;
+    background: var(--black); color: var(--yellow);
+    font-size: 10px; font-weight: 800; letter-spacing: .08em;
+    padding: 3px 10px; border-radius: 100px;
+    text-transform: uppercase;
+  }
+  .tier-tag.popular { background: var(--yellow); color: var(--black); }
+  .tier-tag.best { background: var(--green); color: var(--white); }
+
+  /* BONUSES */
+  .bonuses {
+    border: 1px solid #ebebeb; border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 18px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .bonus { font-size: 13px; color: #333; display: flex; align-items: center; gap: 8px; font-weight: 500; }
+  .bonus .icon { color: var(--green); font-weight: 800; }
+
+  /* META INFO */
+  .meta-row {
+    display: flex; gap: 24px; justify-content: center; align-items: center;
+    margin-bottom: 18px; flex-wrap: wrap;
+  }
+  .meta-item { font-size: 13px; color: #666; display: flex; align-items: center; gap: 6px; }
+  .meta-item em { color: var(--black); font-weight: 600; font-style: italic; }
+
+  /* CTAs */
+  .add-cart-btn {
+    display: block; width: 100%;
+    background: var(--black); color: var(--white);
+    border: 2px solid var(--black); border-radius: 12px;
+    padding: 18px;
+    font-family: var(--font); font-size: 17px; font-weight: 800;
+    letter-spacing: .12em; text-transform: uppercase;
+    cursor: pointer; transition: all .2s;
+    margin-bottom: 12px;
+  }
+  .add-cart-btn:hover { background: var(--white); color: var(--black); }
+  .buy-now-btn {
+    display: block; width: 100%;
+    background: var(--yellow); color: var(--black);
+    border: none; border-radius: 12px; padding: 16px;
+    font-family: var(--font); font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: opacity .2s, transform .15s;
+    margin-bottom: 8px;
+  }
+  .buy-now-btn:hover { opacity: .9; transform: translateY(-1px); }
+  .more-payment {
+    display: block; text-align: center; font-size: 12px;
+    color: #666; text-decoration: underline;
+    margin-bottom: 18px; cursor: pointer; font-weight: 500;
+  }
+  .secure-checkout { font-size: 12px; color: #888; margin-bottom: 8px; font-weight: 500; }
+  .payment-methods {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .pay-icon {
+    height: 26px; padding: 4px 10px;
+    border: 1px solid #ebebeb; border-radius: 5px;
+    background: var(--white);
+    font-size: 11px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    color: #333; min-width: 44px;
+  }
+
+  /* CUSTOMER TESTIMONIAL */
+  .testimonial-mini {
+    background: var(--lightgrey);
+    border-radius: 12px; padding: 18px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .test-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; flex-shrink: 0;
+  }
+  .test-text {
+    font-size: 13px; color: #333; line-height: 1.55;
+  }
+  .test-text strong { color: var(--black); }
+  .test-author { font-size: 12px; color: #666; font-style: italic; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+  .test-author .stars { font-size: 12px; }
+
+  /* ── VIRAL STRIP ── */
+  .viral-strip {
+    background: var(--white);
+    padding: 48px 32px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 36px; flex-wrap: wrap;
+    border-top: 1px solid #ebebeb; border-bottom: 1px solid #ebebeb;
+  }
+  .viral-strip h3 {
+    font-size: 26px; font-weight: 800; letter-spacing: -.01em;
+  }
+  .viral-icons { display: flex; gap: 18px; }
+  .viral-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 1.5px solid #ddd;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; cursor: pointer; transition: all .2s;
+    color: #333;
+  }
+  .viral-icon:hover { background: var(--yellow); border-color: var(--yellow); transform: translateY(-3px); }
+  .tiktok-icon { color: #fe2c55; }
+
+  /* ── CONTENT BLOCKS (alternating) ── */
+  .content-block {
+    padding: 80px 32px; max-width: 1100px;
+    margin: 0 auto; text-align: center;
+  }
+  .content-block h2 {
+    font-size: clamp(28px,4vw,42px); font-weight: 800;
+    letter-spacing: -.02em; margin-bottom: 16px; line-height: 1.2;
+  }
+  .content-block .lead {
+    font-size: 16px; color: #555; line-height: 1.75;
+    max-width: 640px; margin: 0 auto 28px;
+  }
+  .content-block .lead strong { color: var(--black); font-weight: 700; }
+  .content-block img {
+    max-width: 540px; width: 100%; border-radius: 16px;
+    margin: 0 auto 32px; display: block;
+    box-shadow: 0 16px 48px rgba(0,0,0,.08);
+  }
+  .content-block .buy-now {
+    display: inline-block; background: var(--yellow); color: var(--black);
+    padding: 16px 44px; border-radius: 12px;
+    font-weight: 800; font-size: 15px; text-decoration: none;
+    letter-spacing: .04em; transition: transform .2s, box-shadow .2s;
+    border: none; cursor: pointer; font-family: var(--font);
+  }
+  .content-block .buy-now:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,210,63,.5); }
+
+  /* ── COMPARISON TABLE ── */
+  .comparison {
+    background: var(--lightgrey);
+    padding: 80px 32px;
+  }
+  .comp-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+  }
+  .comp-left h2 { font-size: clamp(28px,4vw,42px); font-weight: 800; letter-spacing: -.02em; margin-bottom: 16px; line-height: 1.15; }
+  .comp-left p { font-size: 15px; color: #555; line-height: 1.7; margin-bottom: 24px; }
+  .comp-table {
+    background: var(--white); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,.06);
+  }
+  .comp-header {
+    display: grid; grid-template-columns: 1fr 110px 110px;
+    border-bottom: 1.5px solid #f0f0f0;
+  }
+  .comp-header div {
+    padding: 18px 12px; text-align: center;
+    font-size: 13px; font-weight: 700;
+  }
+  .comp-header .product-col {
+    background: var(--yellow);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .comp-header .product-col .brand { font-size: 14px; font-weight: 800; }
+  .comp-header .product-col .sub { font-size: 10px; opacity: .7; font-weight: 600; }
+  .comp-header .other-col { color: #888; }
+  .comp-row {
+    display: grid; grid-template-columns: 1fr 110px 110px;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .comp-row:last-child { border-bottom: none; }
+  .comp-row .feature {
+    padding: 14px 18px; font-size: 13px; font-weight: 600; color: #333;
+  }
+  .comp-row .check, .comp-row .cross {
+    padding: 14px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+  }
+  .comp-row .check { color: var(--green); background: #F0F9F4; }
+  .comp-row .cross { color: var(--red); background: #FCEEEE; }
+
+  /* ── GUARANTEE ── */
+  .guarantee {
+    background: var(--black); color: var(--white);
+    padding: 80px 32px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .guarantee::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,210,63,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .guarantee-badge {
+    width: 110px; height: 110px;
+    background: var(--yellow); color: var(--black);
+    border-radius: 50%; margin: 0 auto 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 900;
+    border: 4px dashed var(--black); position: relative;
+  }
+  .guarantee-badge .big { font-size: 30px; line-height: 1; }
+  .guarantee-badge .sml { font-size: 11px; letter-spacing: .05em; margin-top: 2px; }
+  .guarantee h2 { font-size: clamp(26px,4vw,40px); font-weight: 800; letter-spacing: -.02em; margin-bottom: 16px; }
+  .guarantee p { font-size: 16px; color: #ccc; max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+  /* ── BEFORE/AFTER ── */
+  .before-after {
+    padding: 80px 32px; max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+  }
+  .ba-text h2 { font-size: clamp(28px,4vw,42px); font-weight: 800; letter-spacing: -.02em; margin-bottom: 16px; line-height: 1.15; }
+  .ba-text p { font-size: 15px; color: #555; line-height: 1.75; margin-bottom: 24px; }
+  .ba-images {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    position: relative;
+  }
+  .ba-image-wrap { position: relative; border-radius: 12px; overflow: hidden; }
+  .ba-image-wrap img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/5; display: block; }
+  .ba-tag {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--black); color: var(--white);
+    font-size: 11px; font-weight: 800;
+    padding: 5px 12px; border-radius: 100px;
+    letter-spacing: .04em;
+  }
+  .ba-tag.after { background: var(--yellow); color: var(--black); }
+
+  /* ── COMPETITOR COMPARISON ── */
+  .competitor {
+    background: var(--lightgrey);
+    padding: 80px 32px;
+  }
+  .competitor-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+  .competitor-img {
+    border-radius: 16px; overflow: hidden;
+    margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto;
+    box-shadow: 0 16px 48px rgba(0,0,0,.1);
+    position: relative;
+  }
+  .competitor-img img { width: 100%; display: block; }
+  .competitor-vs-overlay {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: flex-start;
+    padding: 16px; pointer-events: none;
+  }
+  .vs-tag {
+    background: rgba(0,0,0,.75); color: var(--white);
+    font-size: 11px; font-weight: 800; letter-spacing: .04em;
+    padding: 6px 12px; border-radius: 6px;
+    align-self: start;
+  }
+  .vs-tag.right { justify-self: end; background: var(--yellow); color: var(--black); }
+  .vs-circle {
+    width: 44px; height: 44px; background: var(--black); color: var(--yellow);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900; align-self: center;
+  }
+  .competitor h2 {
+    font-size: clamp(24px,3.5vw,36px); font-weight: 800;
+    letter-spacing: -.02em; margin-bottom: 18px; line-height: 1.2;
+  }
+  .competitor p {
+    font-size: 15px; color: #555; line-height: 1.75; margin-bottom: 16px;
+  }
+  .competitor p strong { color: var(--black); font-weight: 700; }
+
+  /* ── FAQ ── */
+  .faq {
+    padding: 80px 32px; max-width: 760px; margin: 0 auto;
+  }
+  .faq h2 {
+    text-align: center; font-size: clamp(28px,4vw,42px);
+    font-weight: 800; letter-spacing: -.02em; margin-bottom: 40px;
+  }
+  .faq-item {
+    border-bottom: 1px solid #ebebeb;
+  }
+  .faq-q {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 4px; cursor: pointer;
+    font-size: 15px; font-weight: 700; color: var(--black);
+    gap: 16px; transition: color .2s;
+  }
+  .faq-q:hover { color: #555; }
+  .faq-arrow { font-size: 18px; color: #999; transition: transform .3s; flex-shrink: 0; }
+  .faq-item.open .faq-arrow { transform: rotate(90deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s ease;
+    font-size: 14px; color: #555; line-height: 1.75;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 4px 22px; }
+
+  /* ── BIG STAT ── */
+  .big-stat {
+    background: var(--yellow);
+    padding: 64px 32px; text-align: center;
+  }
+  .big-stat .number {
+    font-size: clamp(56px,8vw,96px); font-weight: 900;
+    letter-spacing: -.04em; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .big-stat .label {
+    font-size: 16px; font-weight: 600; color: #333;
+  }
+
+  /* ── REVIEWS CAROUSEL ── */
+  .reviews-section {
+    padding: 64px 32px 80px; max-width: 1280px; margin: 0 auto;
+  }
+  .reviews-track {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .review-card {
+    background: var(--white); border: 1px solid #ebebeb;
+    border-radius: 16px; overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.08); }
+  .review-img {
+    aspect-ratio: 1/1; background: var(--lightgrey);
+    overflow: hidden;
+  }
+  .review-img img { width: 100%; height: 100%; object-fit: cover; }
+  .review-body { padding: 18px 20px; }
+  .review-verified {
+    font-size: 11px; color: var(--green); font-weight: 700;
+    margin-bottom: 6px; display: flex; align-items: center; gap: 4px;
+  }
+  .review-stars { color: var(--yellow); font-size: 14px; margin-bottom: 8px; letter-spacing: 1px; }
+  .review-text { font-size: 13px; color: #444; line-height: 1.6; margin-bottom: 14px; font-style: italic; }
+  .review-author {
+    display: flex; align-items: center; gap: 10px;
+    padding-top: 12px; border-top: 1px solid #f0f0f0;
+  }
+  .review-avatar {
+    width: 32px; height: 32px; background: var(--yellow);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px; flex-shrink: 0;
+  }
+  .review-name { font-size: 12px; font-weight: 700; }
+  .review-loc { font-size: 11px; color: #888; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: #ccc;
+    padding: 64px 32px 32px;
+  }
+  .footer-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-col h4 {
+    color: var(--white); font-size: 14px; font-weight: 700;
+    margin-bottom: 18px; letter-spacing: .02em;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { color: #aaa; text-decoration: none; font-size: 13px; transition: color .2s; }
+  .footer-col a:hover { color: var(--yellow); }
+  .footer-col p { font-size: 13px; line-height: 1.6; color: #aaa; }
+  .footer-col em { color: var(--yellow); font-style: italic; }
+  .footer-bottom {
+    max-width: 1100px; margin: 0 auto;
+    border-top: 1px solid #2a3441; padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom .copyright { font-size: 12px; color: #777; }
+  .footer-bottom .pay-row { display: flex; gap: 6px; }
+  .footer-region {
+    background: transparent; color: #ccc;
+    border: 1px solid #2a3441; border-radius: 6px;
+    padding: 6px 10px; font-size: 12px; font-family: var(--font); cursor: pointer;
+  }
+
+  /* ── SHOPIFY BUY BUTTON OVERRIDES ── */
+  #product-component-1777238784564,
+  #product-component-bottom {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  /* Force the Shopify iframe wrapper to fill its container */
+  #product-component-1777238784564 > div,
+  #product-component-bottom > div,
+  #product-component-1777238784564 .shopify-buy__product,
+  #product-component-bottom .shopify-buy__product {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  #product-component-1777238784564 iframe,
+  #product-component-bottom iframe {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { grid-template-columns: auto 1fr auto; padding: 14px 18px; }
+    .nav-text-links { display: none; }
+    .product-section { grid-template-columns: 1fr; padding: 24px 18px 48px; gap: 32px; }
+    .gallery { position: static; }
+    .gallery-thumbs { grid-template-columns: repeat(5, 1fr); }
+    .product-title { font-size: 26px; }
+    .viral-strip { padding: 36px 18px; gap: 20px; }
+    .viral-strip h3 { font-size: 22px; }
+    .content-block { padding: 56px 18px; }
+    .comparison, .competitor, .guarantee { padding: 56px 18px; }
+    .comp-inner { grid-template-columns: 1fr; gap: 32px; }
+    .before-after { grid-template-columns: 1fr; gap: 32px; padding: 56px 18px; }
+    .faq, .reviews-section { padding: 56px 18px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .countdown-bar { font-size: 11px; gap: 6px; }
+    .countdown-bar .unit { padding: 2px 5px; min-width: 26px; font-size: 12px; }
+    .meta-row { gap: 14px; }
+    .tier { padding: 14px 14px; gap: 10px; }
+    .tier-name { font-size: 15px; }
+    .tier-current { font-size: 18px; }
+    .tier-tag { right: 10px; font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COUNTDOWN BAR -->
+<div class="countdown-bar">
+  <span>🚨</span>
+  <span class="label">SPRING SALE — ENDS IN:</span>
+  <span class="timer">
+    <span class="unit" id="hh">01h</span>
+    <span class="colon">:</span>
+    <span class="unit" id="mm">34m</span>
+    <span class="colon">:</span>
+    <span class="unit" id="ss">25s</span>
+  </span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <button class="menu-btn" aria-label="Menu">☰</button>
+    <div class="nav-text-links">
+      <a href="shop.html">Shop</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="about.html">About</a>
+    </div>
+  </div>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">🐾</div>
+    <span class="logo-text">pet peeve<sup>™</sup></span>
+  </a>
+  <div class="nav-right">
+    <button class="nav-icon" aria-label="Search">🔍</button>
+    <button class="nav-icon" aria-label="Account">👤</button>
+    <button class="nav-icon cart-icon" aria-label="Cart">🛒<span class="cart-count">0</span></button>
+  </div>
+</nav>
+
+<!-- ── MAIN PRODUCT SECTION ── -->
+<section class="product-section">
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <div class="gallery-main">
+      <span class="gallery-badge">100% Reusable</span>
+      <div class="gallery-guarantee">
+        <span class="num">60</span>
+        <span class="lbl">DAYS</span>
+      </div>
+      <img id="mainImg" src="product.png" alt="Pet Peeve Glove">
+    </div>
+    <div class="gallery-thumbs">
+      <div class="gallery-thumb active" onclick="setMainImg('product.png', this)"><img src="product.png" alt=""></div>
+      <div class="gallery-thumb" onclick="setMainImg('lifestyle1.png', this)"><img src="lifestyle1.png" alt=""></div>
+      <div class="gallery-thumb" onclick="setMainImg('lifestyle2.png', this)"><img src="lifestyle2.png" alt=""></div>
+      <div class="gallery-thumb" onclick="setMainImg('features.png', this)"><img src="features.png" alt=""></div>
+      <div class="gallery-thumb" onclick="setMainImg('beforeafter.png', this)"><img src="beforeafter.png" alt=""></div>
+    </div>
+    <div class="counter">1 / 5</div>
+  </div>
+
+  <!-- PRODUCT INFO -->
+  <div class="product-info">
+    <div class="stars-row">
+      <span class="stars">★★★★★</span>
+      <span>rated 4.9/5 by 40,000+ pet parents</span>
+    </div>
+    <h1 class="product-title">Pet Peeve™ Hair Removal Glove</h1>
+    <div class="trophy-badge">🏆 2026 Top Rated Item by Pet Owners</div>
+
+    <ul class="feature-list">
+      <li>Electrostatic Grip Technology</li>
+      <li>Lifts Deeply Embedded Hair</li>
+      <li>Reusable & Washable (No Refills)</li>
+      <li>Works in Seconds — Any Surface</li>
+      <li>For All Fur Types & Pets</li>
+      <li>The Authentic, Patented Glove</li>
+    </ul>
+
+    <div class="shipping-line">
+      <span class="globe">🌍</span> Free shipping over £30 — tax included.
+    </div>
+    <div class="scarcity">Current batch is 85% sold out!</div>
+
+    <!-- PRICING TIERS -->
+    <div class="pricing-tiers" id="tiers">
+      <div class="tier" onclick="selectTier(this, 1, 18.99)">
+        <span class="tier-tag">Standard</span>
+        <div class="tier-radio"></div>
+        <div class="tier-content">
+          <div class="tier-name">Single Glove</div>
+          <div class="tier-bonus">🧤 Just the essentials</div>
+        </div>
+        <div class="tier-price">
+          <div class="tier-current">£18.99</div>
+          <div class="tier-old">£24.99</div>
+        </div>
+      </div>
+
+      <div class="tier" onclick="selectTier(this, 2, 22.99)">
+        <span class="tier-tag">Buy 1 Get 1 Free</span>
+        <div class="tier-radio"></div>
+        <div class="tier-content">
+          <div class="tier-name">Duo Pack — 2 Gloves</div>
+          <div class="tier-bonus">🪶 + FREE Flea Comb</div>
+        </div>
+        <div class="tier-price">
+          <div class="tier-current">£22.99</div>
+          <div class="tier-old">£38.00</div>
+        </div>
+      </div>
+
+      <div class="tier selected" onclick="selectTier(this, 3, 27.99)">
+        <span class="tier-tag popular">Most Popular</span>
+        <div class="tier-radio"></div>
+        <div class="tier-content">
+          <div class="tier-name">Trio Pack — 3 Gloves</div>
+          <div class="tier-bonus">🪮 + FREE Groomer Brush</div>
+        </div>
+        <div class="tier-price">
+          <div class="tier-current">£27.99</div>
+          <div class="tier-old">£57.00</div>
+        </div>
+      </div>
+
+      <div class="tier" onclick="selectTier(this, 4, 33.99)">
+        <span class="tier-tag best">Best Value</span>
+        <div class="tier-radio"></div>
+        <div class="tier-content">
+          <div class="tier-name">Buy 2 Get 2 Free</div>
+          <div class="tier-bonus">🎁 Best price per glove</div>
+        </div>
+        <div class="tier-price">
+          <div class="tier-current">£33.99</div>
+          <div class="tier-old">£76.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BONUSES -->
+    <div class="bonuses">
+      <div class="bonus"><span class="icon">✓</span> + FREE Groomer Brush <span style="color:#999;font-size:11px;">(£12 value)</span></div>
+      <div class="bonus"><span class="icon">✓</span> + FREE Flea Comb <span style="color:#999;font-size:11px;">(£8 value)</span></div>
+      <div class="bonus"><span class="icon">✓</span> + FREE Shipping & Order Protection</div>
+    </div>
+
+    <!-- META -->
+    <div class="meta-row">
+      <div class="meta-item">📦 Estimated arrival: <em>April 30</em></div>
+      <div class="meta-item">🛡️ 60-day guarantee</div>
+    </div>
+
+    <!-- CTAs — Shopify Buy Button -->
+    <div id="product-component-1777238784564"></div>
+    <button class="buy-now-btn">⚡ Buy Now with Shop Pay</button>
+    <a class="more-payment">More payment options</a>
+
+    <div class="secure-checkout">Secure and trusted checkout with</div>
+    <div class="payment-methods">
+      <div class="pay-icon" style="color:#1434CB;">VISA</div>
+      <div class="pay-icon" style="color:#EB001B;">MC</div>
+      <div class="pay-icon" style="color:#003087;">PayPal</div>
+      <div class="pay-icon">ApplePay</div>
+      <div class="pay-icon">GPay</div>
+      <div class="pay-icon" style="color:#FF9900;">amazon</div>
+      <div class="pay-icon" style="color:#5A31F4;">shop</div>
+    </div>
+
+    <!-- TESTIMONIAL -->
+    <div class="testimonial-mini">
+      <div class="test-avatar">M</div>
+      <div>
+        <div class="test-text">This glove is a <strong>lifesaver!</strong> It instantly lifts fur from all furniture, making cleanup effortless. Forget lint rollers — this is the fastest, easiest solution.</div>
+        <div class="test-author">Maya B. <span class="stars">★★★★★</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VIRAL STRIP -->
+<div class="viral-strip">
+  <h3>GOING VIRAL ON:</h3>
+  <div class="viral-icons">
+    <div class="viral-icon" style="color:#1877F2;" title="Facebook">f</div>
+    <div class="viral-icon" style="background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5); color:#fff; border:none;" title="Instagram">📷</div>
+    <div class="viral-icon tiktok-icon" title="TikTok">♪</div>
+  </div>
+</div>
+
+<!-- BLOCK 1: Effortless Hair Removal -->
+<section class="content-block reveal">
+  <img src="lifestyle1.png" alt="Pet Peeve in action">
+  <h2>Effortless Hair Removal<br>for a Cleaner Home!</h2>
+  <p class="lead">Stop wasting money on sticky lint rollers that barely touch embedded hair. One reusable Pet Peeve™ Glove uses <strong>advanced electrostatic mesh</strong> to reverse the static charge holding pet fur in place, pulling out deep, stuck-on hair in tight clumps. It's fully <strong>washable, reusable</strong>, and built to last — no refills, no waste, just the same glove working day after day. 🐾</p>
+  <button class="buy-now" onclick="scrollToTop()">BUY NOW</button>
+</section>
+
+<!-- BLOCK 2: Works on every surface -->
+<section class="content-block reveal" style="background: var(--lightgrey); max-width: none;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <img src="features.png" alt="Works everywhere">
+    <h2>Works on Every Surface,<br>Every Pet, Every Day.</h2>
+    <p class="lead">Works on everything — one tool for all your pet hair. From <strong>short dog fur to long cat hair and fine bunny fluff</strong>, the Pet Peeve™ Glove grabs it all. It pulls embedded hair from <strong>couches, clothes, car seats, bedding</strong>, and even <strong>delicate fabrics</strong>, leaving surfaces clean in seconds. 🐶 🐱</p>
+    <button class="buy-now" onclick="scrollToTop()">BUY NOW</button>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="comparison">
+  <div class="comp-inner">
+    <div class="comp-left reveal">
+      <h2>Why Settle for Less?</h2>
+      <p>Most pet hair cleaning tools fall short. See how the Pet Peeve™ Glove leaves the others in the dust:</p>
+      <button class="buy-now" onclick="scrollToTop()" style="background:var(--yellow); color:var(--black); border:none; padding:14px 36px; border-radius:10px; font-weight:800; cursor:pointer; font-family:var(--font); font-size:14px;">SHOP NOW</button>
+    </div>
+    <div class="comp-table reveal">
+      <div class="comp-header">
+        <div></div>
+        <div class="product-col"><span class="brand">pet peeve™</span><span class="sub">our glove</span></div>
+        <div class="other-col">Other<br>Cleaners</div>
+      </div>
+      <div class="comp-row"><div class="feature">Reusable & eco-friendly</div><div class="check">✓</div><div class="cross">✗</div></div>
+      <div class="comp-row"><div class="feature">No sticky residue or refills</div><div class="check">✓</div><div class="cross">✗</div></div>
+      <div class="comp-row"><div class="feature">Comfortable glove design</div><div class="check">✓</div><div class="cross">✗</div></div>
+      <div class="comp-row"><div class="feature">Safe on delicate fabrics</div><div class="check">✓</div><div class="cross">✗</div></div>
+      <div class="comp-row"><div class="feature">Flexible for tight spaces</div><div class="check">✓</div><div class="cross">✗</div></div>
+      <div class="comp-row"><div class="feature">One-time purchase (saves £)</div><div class="check">✓</div><div class="cross">✗</div></div>
+      <div class="comp-row"><div class="feature">The Authentic Glove</div><div class="check">✓</div><div class="cross">✗</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee">
+  <div class="guarantee-badge">
+    <span class="big">60</span>
+    <span class="sml">DAY GUARANTEE</span>
+  </div>
+  <h2>60-Day Satisfaction Guarantee</h2>
+  <p>We stand behind Pet Peeve™ products with a no-questions-asked, 60-day money-back guarantee. If you aren't completely satisfied within 60 days, simply return it for a full refund. Your satisfaction is our priority — hassle-free returns, no worries!</p>
+</section>
+
+<!-- BEFORE & AFTER -->
+<section class="before-after">
+  <div class="ba-text reveal">
+    <h2>Before & After</h2>
+    <p>See the instant difference. From <strong>shedding pets to spotless spaces</strong> and a well-groomed companion — all with one effortless swipe.</p>
+    <p>Watch hair lift away from fabrics that vacuum cleaners can't even touch. The result? A genuinely fur-free home — in seconds.</p>
+    <button class="buy-now" onclick="scrollToTop()" style="margin-top:8px;">BUY NOW — £27.99</button>
+  </div>
+  <div class="ba-images reveal">
+    <div class="ba-image-wrap">
+      <span class="ba-tag">Before</span>
+      <img src="beforeafter.png" alt="Before" style="object-position: left;">
+    </div>
+    <div class="ba-image-wrap">
+      <span class="ba-tag after">After</span>
+      <img src="beforeafter.png" alt="After" style="object-position: right;">
+    </div>
+  </div>
+</section>
+
+<!-- KEEP YOUR CAR FUR-FREE -->
+<section class="content-block reveal" style="background: var(--lightgrey); max-width: none;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <h2>Keep Your Car Fur-Free</h2>
+    <p class="lead">Say goodbye to stubborn pet hair on your car seats, mats, and trunk! Our <strong>Pet Hair Remover Glove</strong> lets you easily lift and collect fur from fabric and upholstery with a simple swipe. No more lint rollers or vacuums — just a quick, satisfying clean that leaves your car looking spotless and fresh after every ride.</p>
+    <img src="lifestyle2.png" alt="Cleaning car">
+    <button class="buy-now" onclick="scrollToTop()">BUY NOW</button>
+  </div>
+</section>
+
+<!-- CLEANS IN SECONDS -->
+<section class="content-block reveal">
+  <h2>Cleans in Seconds —<br>What Takes Others Hours.</h2>
+  <p class="lead">Tired of spending half an hour de-fur-ing one couch? The Pet Peeve™ Glove wipes away built-up pet hair in a few quick swipes, turning a deep clean into a <strong>30-second reset</strong>. Slip it on, glide it over the fabric, and you're done — no setup, no heavy vacuums, just fast, effortless cleanup so you actually get your evenings back.</p>
+  <img src="lifestyle1.png" alt="30-second reset">
+  <button class="buy-now" onclick="scrollToTop()">BUY NOW</button>
+</section>
+
+<!-- COMPETITOR COMPARISON -->
+<section class="competitor">
+  <div class="competitor-inner reveal">
+    <div class="competitor-img" style="position:relative;">
+      <img src="features.png" alt="Comparison">
+      <div class="competitor-vs-overlay">
+        <span class="vs-tag">Cheap Knock-offs</span>
+        <span class="vs-circle">VS</span>
+        <span class="vs-tag right">Pet Peeve™</span>
+      </div>
+    </div>
+    <h2>"Why not just grab the £14 pet gloves on Amazon?"</h2>
+    <p>Because those are built to be <strong>cheap, not to last</strong> — thin fabric, weak electrostatic pickup, and seams that start failing as soon as you actually use them. <strong>They don't work.</strong></p>
+    <p>The Pet Peeve™ Glove is built for real, daily pet homes: dense <strong>5mm electrostatic mesh</strong> that actually pulls hair out of fabric, reinforced stress points so it doesn't rip, waterproof edges for quick rinsing!</p>
+    <button class="buy-now" onclick="scrollToTop()" style="margin-top:16px;">BUY NOW</button>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <h2>FAQs</h2>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Will it work on stubborn and embedded pet hairs? <span class="faq-arrow">›</span></div>
+    <div class="faq-a">Absolutely. The dense electrostatic mesh is engineered specifically for the embedded hair that lint rollers and vacuums leave behind. The static charge reaches deep into fabric fibres to pull out hair at the root level.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">How is this different from other pet hair gloves on the market? <span class="faq-arrow">›</span></div>
+    <div class="faq-a">Most cheap gloves are thin, low-density fabric with weak electrostatic pickup. Pet Peeve™ uses a patented 5mm dense mesh, reinforced stitching at every stress point, and waterproof edges for easy rinsing. It's built for daily, long-term use.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Will it work on short, coarse/spiky dog hair? <span class="faq-arrow">›</span></div>
+    <div class="faq-a">Yes. Short coarse hair is actually where Pet Peeve™ really shines — the static charge lifts it out of fabric fibres in a way that brushes simply can't replicate.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What can I use the Pet Peeve™ glove on? <span class="faq-arrow">›</span></div>
+    <div class="faq-a">Sofas, car seats, clothing, bedding, blankets, carpets, stairs, office chairs, travel bags — and gently as a grooming glove on your pet. Safe on velvet, suede, linen, wool, and microfibre.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Is it reusable and easy to clean? <span class="faq-arrow">›</span></div>
+    <div class="faq-a">Completely. Peel off the collected hair strips, then rinse under running water. Air dry for 20–30 minutes and it's ready to go again. With normal use, one glove lasts 12–18 months.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">How does the glove remove pet hair so effectively? <span class="faq-arrow">›</span></div>
+    <div class="faq-a">Two technologies work together: electrostatic mesh generates static through friction (lifting hair out of fabric), while dual-directional micro-bristles roll the lifted hair into easy-to-remove strips on each pass.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">How long does shipping take? <span class="faq-arrow">›</span></div>
+    <div class="faq-a">UK orders typically arrive within 3–5 business days. Free shipping is included on all orders over £30. You'll receive tracking details by email as soon as your order ships.</div>
+  </div>
+</section>
+
+<!-- BIG STAT -->
+<section class="big-stat">
+  <div class="number">40,000+</div>
+  <div class="label">Gloves Sold & Thousands of Fur-Free Homes</div>
+  <div style="margin-top:32px; max-width:340px; margin-left:auto; margin-right:auto;">
+    <div id="product-component-bottom"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="reviews-track">
+
+    <div class="review-card reveal">
+      <div class="review-img"><img src="lifestyle1.png" alt=""></div>
+      <div class="review-body">
+        <div class="review-verified">✓ Verified Purchase</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Used it on my car carpets and was honestly surprised — pulled out way more dog hair than my vacuum ever did. Super easy to use and works in seconds. Definitely worth it!"</p>
+        <div class="review-author">
+          <div class="review-avatar">H</div>
+          <div><div class="review-name">Henry P.</div><div class="review-loc">Birmingham, UK</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-img"><img src="lifestyle2.png" alt=""></div>
+      <div class="review-body">
+        <div class="review-verified">✓ Verified Purchase</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My Golden retriever sheds non-stop. This thing rolls up so much hair in one swipe — total lifesaver. The sofa hasn't looked this clean in years."</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div><div class="review-name">Aleks B.</div><div class="review-loc">Manchester, UK</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-img"><img src="beforeafter.png" alt=""></div>
+      <div class="review-body">
+        <div class="review-verified">✓ Verified Purchase</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Lifts hair off without any effort. I'd genuinely tell every pet parent I know to grab one — it's a game changer for anyone with shedding pets."</p>
+        <div class="review-author">
+          <div class="review-avatar">S</div>
+          <div><div class="review-name">Sarah M.</div><div class="review-loc">London, UK</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-img"><img src="features.png" alt=""></div>
+      <div class="review-body">
+        <div class="review-verified">✓ Verified Purchase</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Bought the trio pack — one for the lounge, one for the car, one for the bedroom. Best investment I've made for my home in months. Hair literally rolls off."</p>
+        <div class="review-author">
+          <div class="review-avatar">D</div>
+          <div><div class="review-name">Dan H.</div><div class="review-loc">Leeds, UK</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Our Policy</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Care</h4>
+      <ul>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">Legal Notice</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Information</h4>
+      <p>Email: <a href="mailto:support@petpeeve.co.uk">support@petpeeve.co.uk</a></p>
+      <p style="margin-top:14px;">Mon–Fri, 9am–6pm GMT</p>
+    </div>
+    <div class="footer-col">
+      <h4>About Pet Peeve™</h4>
+      <p><em>Since 2024.</em> Happy pets, happy homes. Less mess, more love.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <select class="footer-region">
+      <option>🇬🇧 United Kingdom (GBP £)</option>
+      <option>🇺🇸 United States (USD $)</option>
+      <option>🇨🇦 Canada (CAD $)</option>
+      <option>🇪🇺 Europe (EUR €)</option>
+    </select>
+    <span class="copyright">© 2026, Pet Peeve™ — Less Mess. More Love.</span>
+    <div class="pay-row">
+      <div class="pay-icon" style="color:#1434CB;">VISA</div>
+      <div class="pay-icon" style="color:#EB001B;">MC</div>
+      <div class="pay-icon" style="color:#003087;">PayPal</div>
+      <div class="pay-icon">ApplePay</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── SHOPIFY BUY BUTTON ──────────────────────────────────────────────────
+  (function () {
+    var scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+    if (window.ShopifyBuy) {
+      if (window.ShopifyBuy.UI) { ShopifyBuyInit(); } else { loadScript(); }
+    } else { loadScript(); }
+
+    function loadScript() {
+      var s = document.createElement('script');
+      s.async = true; s.src = scriptURL;
+      (document.head || document.body).appendChild(s);
+      s.onload = ShopifyBuyInit;
+    }
+
+    // Shared styled options — Pet Peeve brand
+    function makeOptions(nodeId) {
+      return {
+        id: '15557615354204',
+        node: document.getElementById(nodeId),
+        moneyFormat: '%C2%A3%7B%7Bamount%7D%7D',
+        options: {
+          "product": {
+            "styles": {
+              "product": {
+                "@media (min-width: 601px)": {
+                  "max-width": "100%",
+                  "margin-left": "0px",
+                  "margin-bottom": "0px"
+                }
+              },
+              "button": {
+                "font-family": "Poppins, sans-serif",
+                "font-size": "17px",
+                "font-weight": "800",
+                "letter-spacing": ".1em",
+                "text-transform": "uppercase",
+                "padding-top": "18px",
+                "padding-bottom": "18px",
+                "background-color": "#121212",
+                "color": "#ffffff",
+                "border-radius": "12px",
+                "width": "100%",
+                "border": "2px solid #121212",
+                "transition": "background-color .2s, color .2s",
+                ":hover": {
+                  "background-color": "#FFD23F",
+                  "color": "#121212"
+                },
+                ":focus": {
+                  "background-color": "#121212"
+                }
+              },
+              "quantityInput": {
+                "font-size": "14px",
+                "padding-top": "14px",
+                "padding-bottom": "14px"
+              }
+            },
+            "contents": {
+              "img": false,
+              "title": false,
+              "price": false
+            },
+            "text": { "button": "ADD TO CART" }
+          },
+          "productSet": {
+            "styles": {
+              "products": {
+                "@media (min-width: 601px)": { "margin-left": "0px" }
+              }
+            }
+          },
+          "modalProduct": {
+            "contents": {
+              "img": false,
+              "imgWithCarousel": true,
+              "button": false,
+              "buttonWithQuantity": true
+            },
+            "styles": {
+              "product": {
+                "@media (min-width: 601px)": {
+                  "max-width": "100%",
+                  "margin-left": "0px",
+                  "margin-bottom": "0px"
+                }
+              },
+              "button": {
+                "font-family": "Poppins, sans-serif",
+                "font-weight": "800",
+                "background-color": "#FFD23F",
+                "color": "#121212",
+                "border-radius": "10px",
+                ":hover": {
+                  "background-color": "#e5b800",
+                  "color": "#121212"
+                }
+              }
+            },
+            "text": { "button": "Add to cart" }
+          },
+          "option": {},
+          "cart": {
+            "styles": {
+              "button": {
+                "font-family": "Poppins, sans-serif",
+                "font-weight": "800",
+                "background-color": "#FFD23F",
+                "color": "#121212",
+                "border-radius": "10px",
+                "letter-spacing": ".06em",
+                "text-transform": "uppercase",
+                ":hover": {
+                  "background-color": "#e5b800",
+                  "color": "#121212"
+                }
+              },
+              "title": { "color": "#121212", "font-family": "Poppins, sans-serif" },
+              "subtotalText": { "font-family": "Poppins, sans-serif" },
+              "subtotal": { "font-family": "Poppins, sans-serif", "font-weight": "700" }
+            },
+            "text": {
+              "total": "Subtotal",
+              "button": "Checkout"
+            }
+          },
+          "toggle": {
+            "styles": {
+              "toggle": {
+                "background-color": "#FFD23F",
+                ":hover": { "background-color": "#e5b800" }
+              },
+              "count": { "color": "#121212", "font-weight": "700" },
+              "iconPath": { "fill": "#121212" }
+            }
+          }
+        }
+      };
+    }
+
+    function ShopifyBuyInit() {
+      var client = ShopifyBuy.buildClient({
+        domain: 'c0f9ft-hj.myshopify.com',
+        storefrontAccessToken: '7ef60770859daccebb7e3b97828af836',
+      });
+
+      ShopifyBuy.UI.onReady(client).then(function (ui) {
+        // Main product section button
+        if (document.getElementById('product-component-1777238784564')) {
+          ui.createComponent('product', makeOptions('product-component-1777238784564'));
+        }
+        // Bottom CTA button (yellow style variant)
+        if (document.getElementById('product-component-bottom')) {
+          var bottomOpts = makeOptions('product-component-bottom');
+          bottomOpts.options.product.styles.button['background-color'] = '#FFD23F';
+          bottomOpts.options.product.styles.button['color'] = '#121212';
+          bottomOpts.options.product.styles.button['border'] = '2px solid #FFD23F';
+          bottomOpts.options.product.styles.button[':hover']['background-color'] = '#e5b800';
+          bottomOpts.options.product.styles.button[':hover']['color'] = '#121212';
+          ui.createComponent('product', bottomOpts);
+        }
+      });
+    }
+  })();
+
+  // ── COUNTDOWN TIMER ─────────────────────────────────────────────────────
+  let totalSeconds = 1 * 3600 + 34 * 60 + 25;
+  function updateTimer() {
+    if (totalSeconds <= 0) totalSeconds = 5 * 3600;
+    const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+    const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+    const s = String(totalSeconds % 60).padStart(2, '0');
+    document.getElementById('hh').textContent = h + 'h';
+    document.getElementById('mm').textContent = m + 'm';
+    document.getElementById('ss').textContent = s + 's';
+    totalSeconds--;
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  // ── GALLERY ─────────────────────────────────────────────────────────────
+  let currentIdx = 0;
+  function setMainImg(src, el) {
+    document.getElementById('mainImg').src = src;
+    document.querySelectorAll('.gallery-thumb').forEach((t, i) => {
+      t.classList.toggle('active', t === el);
+      if (t === el) {
+        currentIdx = i;
+        document.querySelector('.counter').textContent = (i + 1) + ' / 5';
+      }
+    });
+  }
+
+  // ── TIER SELECTION ───────────────────────────────────────────────────────
+  function selectTier(el, qty, price) {
+    document.querySelectorAll('.tier').forEach(t => t.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // ── FAQ TOGGLE ───────────────────────────────────────────────────────────
+  function toggleFaq(btn) {
+    btn.parentElement.classList.toggle('open');
+  }
+
+  // ── SCROLL TO PRODUCT ───────────────────────────────────────────────────
+  function scrollToTop() {
+    document.querySelector('.product-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── REVEAL ANIMATIONS ───────────────────────────────────────────────────
+  const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

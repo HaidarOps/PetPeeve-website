@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews – Pet Peeve™</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --yellow: #FFD23F; --black: #121212; --charcoal: #1F2937;
+    --lightgrey: #F2F2F2; --midgrey: #D1D5DB; --green: #2DBE60;
+    --white: #fff; --font: 'Poppins', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--white); color: var(--black); overflow-x: hidden; }
+
+  .announce { background: var(--yellow); color: var(--black); text-align: center; padding: 10px 16px; font-size: 13px; font-weight: 600; }
+  .announce span { margin: 0 6px; opacity: .5; }
+  nav { position: sticky; top: 0; z-index: 100; background: var(--black); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+  .logo-icon { background: var(--yellow); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-text { color: var(--white); font-weight: 700; font-size: 18px; }
+  .logo-text span { color: var(--yellow); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--midgrey); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--yellow); }
+  .nav-cta { background: var(--yellow); color: var(--black); border: none; border-radius: 8px; padding: 10px 22px; font-family: var(--font); font-weight: 700; font-size: 14px; cursor: pointer; }
+
+  /* ── HERO ── */
+  .page-hero {
+    background: var(--black); padding: 80px 48px; text-align: center; position: relative; overflow: hidden;
+  }
+  .page-hero::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,210,63,.14) 0%, transparent 70%); pointer-events: none; }
+  .tag-pill { display: inline-block; background: rgba(255,210,63,.15); color: var(--yellow); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 20px; }
+  .page-hero h1 { font-size: clamp(36px,5vw,60px); font-weight: 900; color: var(--white); letter-spacing: -.03em; margin-bottom: 16px; line-height: 1.05; }
+  .page-hero h1 span { color: var(--yellow); }
+  .page-hero p { font-size: 17px; color: var(--midgrey); max-width: 440px; margin: 0 auto; line-height: 1.6; }
+
+  /* ── SUMMARY BLOCK ── */
+  .summary-section {
+    background: var(--lightgrey); padding: 56px 48px;
+  }
+  .summary-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 64px; align-items: center; }
+  .summary-score { text-align: center; }
+  .big-score { font-size: 96px; font-weight: 900; line-height: 1; color: var(--black); letter-spacing: -.04em; }
+  .big-stars { color: var(--yellow); font-size: 28px; letter-spacing: 4px; margin: 8px 0; }
+  .big-count { font-size: 14px; color: #777; font-weight: 500; }
+  .rating-bars { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row { display: flex; align-items: center; gap: 12px; }
+  .bar-label { font-size: 13px; font-weight: 600; width: 48px; color: #555; text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 10px; background: var(--midgrey); border-radius: 100px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--yellow); border-radius: 100px; transition: width 1.2s ease; }
+  .bar-count { font-size: 12px; color: #888; width: 36px; flex-shrink: 0; }
+
+  /* ── FEATURED REVIEWS ── */
+  .featured-reviews { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
+  .section-tag { display: inline-block; background: var(--yellow); color: var(--black); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 14px; }
+  .section-title { font-size: clamp(26px,3.5vw,40px); font-weight: 800; letter-spacing: -.02em; margin-bottom: 40px; }
+  .featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .featured-card {
+    background: var(--charcoal); border-radius: 16px; padding: 32px; position: relative; overflow: hidden;
+  }
+  .featured-card::before { content: '"'; position: absolute; top: -10px; right: 20px; font-size: 120px; color: rgba(255,210,63,.1); font-family: Georgia, serif; line-height: 1; pointer-events: none; }
+  .fc-stars { color: var(--yellow); font-size: 16px; margin-bottom: 14px; }
+  .fc-text { font-size: 15px; color: #ddd; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .fc-author { display: flex; align-items: center; gap: 12px; }
+  .fc-avatar { width: 46px; height: 46px; background: var(--yellow); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: var(--black); flex-shrink: 0; }
+  .fc-name { font-size: 14px; font-weight: 700; color: var(--white); }
+  .fc-pet { font-size: 12px; color: var(--midgrey); }
+  .fc-verified { font-size: 11px; color: var(--green); font-weight: 600; margin-top: 4px; }
+  .fc-tag { position: absolute; top: 20px; right: 20px; background: rgba(255,210,63,.15); color: var(--yellow); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 100px; letter-spacing: .06em; }
+
+  /* ── ALL REVIEWS ── */
+  .all-reviews { background: var(--lightgrey); padding: 80px 48px; }
+  .ar-inner { max-width: 1100px; margin: 0 auto; }
+  .ar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; flex-wrap: wrap; gap: 16px; }
+  .ar-header h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+  .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { background: var(--white); border: 1.5px solid var(--midgrey); border-radius: 100px; padding: 7px 16px; font-family: var(--font); font-size: 13px; font-weight: 500; cursor: pointer; transition: all .2s; color: var(--black); }
+  .pill:hover, .pill.active { background: var(--yellow); border-color: var(--yellow); font-weight: 600; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .review-card { background: var(--white); border-radius: 14px; padding: 26px; box-shadow: 0 2px 12px rgba(0,0,0,.05); transition: transform .2s; }
+  .review-card:hover { transform: translateY(-4px); }
+  .rc-stars { color: var(--yellow); font-size: 14px; margin-bottom: 10px; }
+  .rc-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .rc-text { font-size: 13px; color: #555; line-height: 1.65; margin-bottom: 16px; }
+  .rc-author { display: flex; align-items: center; gap: 10px; }
+  .rc-avatar { width: 34px; height: 34px; background: var(--yellow); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--black); flex-shrink: 0; }
+  .rc-name { font-size: 13px; font-weight: 600; }
+  .rc-date { font-size: 11px; color: #aaa; }
+  .rc-verified { font-size: 11px; color: var(--green); font-weight: 600; margin-left: auto; }
+
+  /* ── LOAD MORE ── */
+  .load-more { text-align: center; margin-top: 40px; }
+  .load-btn { background: transparent; border: 2px solid var(--black); border-radius: 10px; padding: 14px 36px; font-family: var(--font); font-size: 15px; font-weight: 600; cursor: pointer; transition: all .2s; }
+  .load-btn:hover { background: var(--black); color: var(--white); }
+
+  /* ── WRITE REVIEW ── */
+  .write-review { background: var(--charcoal); padding: 80px 48px; }
+  .wr-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+  .wr-inner h2 { font-size: clamp(26px,3.5vw,38px); font-weight: 800; color: var(--white); letter-spacing: -.02em; margin-bottom: 12px; }
+  .wr-inner p { font-size: 16px; color: var(--midgrey); margin-bottom: 32px; line-height: 1.6; }
+  .star-picker { display: flex; gap: 8px; justify-content: center; margin-bottom: 28px; }
+  .star-btn { font-size: 36px; cursor: pointer; opacity: .3; transition: opacity .15s, transform .15s; }
+  .star-btn.active, .star-btn:hover { opacity: 1; transform: scale(1.2); }
+  .form-group { margin-bottom: 16px; text-align: left; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 14px 16px; border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,.1); background: rgba(255,255,255,.07);
+    color: var(--white); font-family: var(--font); font-size: 14px;
+    outline: none; transition: border-color .2s;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: #666; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--yellow); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .submit-btn { background: var(--yellow); color: var(--black); border: none; border-radius: 10px; padding: 15px 36px; font-family: var(--font); font-size: 16px; font-weight: 700; cursor: pointer; transition: opacity .2s, transform .15s; width: 100%; margin-top: 8px; }
+  .submit-btn:hover { opacity: .9; transform: translateY(-2px); }
+
+  /* ── CTA STRIP ── */
+  .cta-strip { background: var(--yellow); padding: 60px 48px; text-align: center; }
+  .cta-strip h2 { font-size: clamp(24px,3.5vw,40px); font-weight: 800; color: var(--black); margin-bottom: 12px; letter-spacing: -.02em; }
+  .cta-strip p { font-size: 16px; color: #333; margin-bottom: 28px; }
+  .cta-btn { background: var(--black); color: var(--white); border: none; border-radius: 10px; padding: 15px 36px; font-family: var(--font); font-size: 15px; font-weight: 700; cursor: pointer; transition: opacity .2s; }
+  .cta-btn:hover { opacity: .85; }
+
+  footer { background: var(--black); border-top: 1px solid #1a1a1a; padding: 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .footer-logo { color: var(--white); font-weight: 700; font-size: 18px; }
+  .footer-logo span { color: var(--yellow); }
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+  .footer-links a { color: #666; text-decoration: none; font-size: 13px; transition: color .2s; }
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-copy { color: #444; font-size: 12px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; } .nav-links { display: none; }
+    .page-hero, .featured-reviews, .all-reviews, .write-review, .cta-strip { padding-left: 24px; padding-right: 24px; }
+    .summary-inner { grid-template-columns: 1fr; gap: 32px; }
+    .featured-grid, .reviews-grid { grid-template-columns: 1fr; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">
+  🎉 FREE UK Shipping on Orders Over £30 <span>|</span> ⭐ 4.9/5 from 2,400+ Pet Parents <span>|</span> 🔄 30-Day Money Back Guarantee
+</div>
+
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">🐾</div>
+    <span class="logo-text">pet <span>peeve</span>™</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="reviews.html" class="active">Reviews</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='shop.html'">Shop Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="tag-pill">Customer Reviews</div>
+  <h1>2,400+ Pet Parents<br><span>Can't Be Wrong.</span></h1>
+  <p>Real reviews from real people with real pets. No filters, no fakes.</p>
+</section>
+
+<!-- RATING SUMMARY -->
+<section class="summary-section">
+  <div class="summary-inner">
+    <div class="summary-score reveal">
+      <div class="big-score">4.9</div>
+      <div class="big-stars">★★★★★</div>
+      <div class="big-count">Based on 2,437 reviews</div>
+    </div>
+    <div class="rating-bars reveal">
+      <div class="bar-row"><span class="bar-label">5 ★</span><div class="bar-track"><div class="bar-fill" style="width:87%"></div></div><span class="bar-count">2,120</span></div>
+      <div class="bar-row"><span class="bar-label">4 ★</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="bar-count">244</span></div>
+      <div class="bar-row"><span class="bar-label">3 ★</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><span class="bar-count">49</span></div>
+      <div class="bar-row"><span class="bar-label">2 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="bar-count">16</span></div>
+      <div class="bar-row"><span class="bar-label">1 ★</span><div class="bar-track"><div class="bar-fill" style="width:0.5%"></div></div><span class="bar-count">8</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED REVIEWS -->
+<section class="featured-reviews">
+  <span class="section-tag reveal">Featured</span>
+  <h2 class="section-title reveal">What They're Saying</h2>
+  <div class="featured-grid">
+    <div class="featured-card reveal">
+      <div class="fc-tag">TOP REVIEW</div>
+      <div class="fc-stars">★★★★★</div>
+      <p class="fc-text">"I have a golden retriever who sheds constantly. I've tried every lint roller, every brush, every spray — nothing has worked like this. My sofa is genuinely clean for the first time in three years. I bought three more as gifts."</p>
+      <div class="fc-author">
+        <div class="fc-avatar">S</div>
+        <div>
+          <div class="fc-name">Sarah M.</div>
+          <div class="fc-pet">Golden Retriever owner · London</div>
+          <div class="fc-verified">✓ Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+    <div class="featured-card reveal">
+      <div class="fc-tag">MOST HELPFUL</div>
+      <div class="fc-stars">★★★★★</div>
+      <p class="fc-text">"I was genuinely sceptical — another gimmick, I thought. But the static electricity thing is real. It pulls hair out of the fabric weave in a way that sticky rollers just can't. And I'll never buy another lint roller refill again."</p>
+      <div class="fc-author">
+        <div class="fc-avatar">J</div>
+        <div>
+          <div class="fc-name">James K.</div>
+          <div class="fc-pet">Two cats + one dog · Manchester</div>
+          <div class="fc-verified">✓ Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL REVIEWS -->
+<section class="all-reviews">
+  <div class="ar-inner">
+    <div class="ar-header reveal">
+      <h2>All Reviews (2,437)</h2>
+      <div class="filter-pills">
+        <button class="pill active" onclick="filterReviews(this,'all')">All</button>
+        <button class="pill" onclick="filterReviews(this,'5')">5 ★</button>
+        <button class="pill" onclick="filterReviews(this,'4')">4 ★</button>
+        <button class="pill" onclick="filterReviews(this,'dog')">Dogs</button>
+        <button class="pill" onclick="filterReviews(this,'cat')">Cats</button>
+        <button class="pill" onclick="filterReviews(this,'photo')">With Photos</button>
+      </div>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid">
+
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-title">"Best pet product I've bought in years"</div>
+        <p class="rc-text">My car seat was absolutely covered in retriever fur. Tried this after seeing it recommended and it cleared everything in about 90 seconds. Absolutely amazing.</p>
+        <div class="rc-author"><div class="rc-avatar">L</div><div><div class="rc-name">Laura T.</div><div class="rc-date">March 2026</div></div><span class="rc-verified">✓ Verified</span></div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-title">"My cat approves (and so do I)"</div>
+        <p class="rc-text">I use it directly on my Persian and she loves the massage. I'm also using it on the sofa and carpet. Both sides of the glove work brilliantly. Would buy again without hesitation.</p>
+        <div class="rc-author"><div class="rc-avatar">M</div><div><div class="rc-name">Maya R.</div><div class="rc-date">February 2026</div></div><span class="rc-verified">✓ Verified</span></div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-title">"Genuinely shocked at how well it works"</div>
+        <p class="rc-text">I bought the double pack. One in the lounge, one in the car. My partner got me another one for Christmas. We are officially a Pet Peeve household and we have no regrets.</p>
+        <div class="rc-author"><div class="rc-avatar">D</div><div><div class="rc-name">Dan H.</div><div class="rc-date">January 2026</div></div><span class="rc-verified">✓ Verified</span></div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-title">"Eco-friendly AND actually effective"</div>
+        <p class="rc-text">I tried to move away from plastic disposable rollers last year and couldn't find anything that actually worked. This works better than any roller I've owned. Couldn't be happier.</p>
+        <div class="rc-author"><div class="rc-avatar">A</div><div><div class="rc-name">Anna W.</div><div class="rc-date">January 2026</div></div><span class="rc-verified">✓ Verified</span></div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-title">"Bought as a gift — huge hit"</div>
+        <p class="rc-text">Got this for my mum who has two border collies. She texted me the same day to say it was the best present she'd ever been given. Coming from her, that really means something!</p>
+        <div class="rc-author"><div class="rc-avatar">R</div><div><div class="rc-name">Rachel F.</div><div class="rc-date">December 2025</div></div><span class="rc-verified">✓ Verified</span></div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★☆</div>
+        <div class="rc-title">"Very good — minor learning curve"</div>
+        <p class="rc-text">Took me a couple of goes to find the right pressure and stroke speed. Once I cracked it, though, it's absolutely fantastic. Would recommend — just give it a few tries first.</p>
+        <div class="rc-author"><div class="rc-avatar">T</div><div><div class="rc-name">Tom B.</div><div class="rc-date">November 2025</div></div><span class="rc-verified">✓ Verified</span></div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-title">"Replaced my vacuum for spot cleaning"</div>
+        <p class="rc-text">I don't even drag out the vacuum for pet hair anymore. This glove deals with the sofa in 2 minutes and I rinse it under the tap. Quick, easy, brilliant.</p>
+        <div class="rc-author"><div class="rc-avatar">C</div><div><div class="rc-name">Claire N.</div><div class="rc-date">October 2025</div></div><span class="rc-verified">✓ Verified</span></div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-title">"Works on wool blankets — incredible"</div>
+        <p class="rc-text">My cat sleeps on a wool throw. Nothing has ever cleaned it properly until now. Delicate wool, no damage, no more fur. I'm genuinely emotional about this product.</p>
+        <div class="rc-author"><div class="rc-avatar">P</div><div><div class="rc-name">Priya K.</div><div class="rc-date">October 2025</div></div><span class="rc-verified">✓ Verified</span></div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-title">"Finally something eco-friendly that works"</div>
+        <p class="rc-text">I've been trying to cut single-use plastic for years. Every eco-friendly lint roller alternative I've tried has been useless. This is the first one that genuinely outperforms the disposable ones.</p>
+        <div class="rc-author"><div class="rc-avatar">E</div><div><div class="rc-name">Emma S.</div><div class="rc-date">September 2025</div></div><span class="rc-verified">✓ Verified</span></div>
+      </div>
+
+    </div>
+    <div class="load-more reveal">
+      <button class="load-btn" onclick="loadMore(this)">Load More Reviews</button>
+    </div>
+  </div>
+</section>
+
+<!-- WRITE A REVIEW -->
+<section class="write-review">
+  <div class="wr-inner">
+    <span class="tag-pill" style="margin-bottom:20px;display:inline-block;">Share Your Experience</span>
+    <h2>Love the Glove?<br>Tell the World.</h2>
+    <p>Your review helps other pet parents make the right call — and we read every single one.</p>
+    <div class="star-picker" id="starPicker">
+      <span class="star-btn" onclick="setStars(1)">★</span>
+      <span class="star-btn" onclick="setStars(2)">★</span>
+      <span class="star-btn" onclick="setStars(3)">★</span>
+      <span class="star-btn" onclick="setStars(4)">★</span>
+      <span class="star-btn" onclick="setStars(5)">★</span>
+    </div>
+    <div class="form-group"><input type="text" placeholder="Your name"></div>
+    <div class="form-group"><input type="text" placeholder="What's your pet? (e.g. Golden Retriever)"></div>
+    <div class="form-group"><input type="text" placeholder="Review title"></div>
+    <div class="form-group"><textarea placeholder="Tell us about your experience…"></textarea></div>
+    <button class="submit-btn" onclick="submitReview(this)">Submit My Review</button>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+  <h2>Haven't Tried It Yet?</h2>
+  <p>Join 2,400+ happy pet parents — with a 30-day money-back guarantee.</p>
+  <button class="cta-btn" onclick="location.href='shop.html'">Shop the Glove — £24.99</button>
+</section>
+
+<footer>
+  <div class="footer-logo">pet <span>peeve</span>™</div>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li>
+    <li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Pet Peeve™. All rights reserved.</span>
+</footer>
+
+<script>
+  function filterReviews(btn, type) {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function loadMore(btn) {
+    btn.textContent = 'Loading…';
+    setTimeout(() => { btn.textContent = 'All Reviews Loaded ✓'; btn.disabled = true; btn.style.opacity = '.5'; }, 1200);
+  }
+  function setStars(n) {
+    document.querySelectorAll('.star-btn').forEach((s, i) => {
+      s.classList.toggle('active', i < n);
+    });
+  }
+  function submitReview(btn) {
+    btn.textContent = '✓ Review Submitted — Thank You!';
+    btn.style.background = '#2DBE60'; btn.style.color = '#fff';
+    setTimeout(() => { btn.textContent = 'Submit My Review'; btn.style.background = ''; btn.style.color = ''; }, 3000);
+  }
+  const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Animate bar fills
+  setTimeout(() => {
+    document.querySelectorAll('.bar-fill').forEach(b => { const w = b.style.width; b.style.width = '0'; setTimeout(() => b.style.width = w, 200); });
+  }, 400);
+</script>
+</body>
+</html>

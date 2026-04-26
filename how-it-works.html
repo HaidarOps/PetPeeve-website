@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works – Pet Peeve™</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --yellow: #FFD23F; --black: #121212; --charcoal: #1F2937;
+    --lightgrey: #F2F2F2; --midgrey: #D1D5DB; --green: #2DBE60;
+    --white: #fff; --font: 'Poppins', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--white); color: var(--black); overflow-x: hidden; }
+
+  .announce { background: var(--yellow); color: var(--black); text-align: center; padding: 10px 16px; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+  .announce span { margin: 0 6px; opacity: .5; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: var(--black); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+  .logo-icon { background: var(--yellow); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-text { color: var(--white); font-weight: 700; font-size: 18px; }
+  .logo-text span { color: var(--yellow); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--midgrey); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--yellow); }
+  .nav-cta { background: var(--yellow); color: var(--black); border: none; border-radius: 8px; padding: 10px 22px; font-family: var(--font); font-weight: 700; font-size: 14px; cursor: pointer; transition: opacity .2s; }
+  .nav-cta:hover { opacity: .9; }
+
+  /* ── PAGE HERO ── */
+  .page-hero {
+    background: var(--black);
+    padding: 80px 48px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 500px;
+    background: radial-gradient(ellipse, rgba(255,210,63,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .page-hero .tag { display: inline-block; background: rgba(255,210,63,.15); color: var(--yellow); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 20px; }
+  .page-hero h1 { font-size: clamp(36px,5vw,64px); font-weight: 900; color: var(--white); letter-spacing: -.03em; margin-bottom: 16px; line-height: 1.05; }
+  .page-hero h1 span { color: var(--yellow); }
+  .page-hero p { font-size: 18px; color: var(--midgrey); max-width: 520px; margin: 0 auto; line-height: 1.6; }
+
+  /* ── SCIENCE SECTION ── */
+  .science {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+    padding: 96px 48px;
+  }
+  .science-text .tag { display: inline-block; background: var(--yellow); color: var(--black); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 16px; }
+  .science-text h2 { font-size: clamp(26px,3.5vw,40px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 16px; }
+  .science-text p { font-size: 15px; color: #555; line-height: 1.7; margin-bottom: 20px; }
+  .science-img img { width: 100%; border-radius: 16px; box-shadow: 0 24px 64px rgba(0,0,0,.1); }
+
+  /* ── STEPS SECTION ── */
+  .steps-section {
+    background: var(--lightgrey);
+    padding: 96px 48px;
+  }
+  .steps-inner { max-width: 1100px; margin: 0 auto; }
+  .steps-header { text-align: center; margin-bottom: 64px; }
+  .tag-center { display: inline-block; background: var(--yellow); color: var(--black); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 14px; }
+  .steps-header h2 { font-size: clamp(28px,3.5vw,44px); font-weight: 800; letter-spacing: -.02em; margin-bottom: 12px; }
+  .steps-header p { font-size: 16px; color: #666; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .steps-grid::before {
+    content: '';
+    position: absolute; top: 44px; left: calc(16.66% + 20px); right: calc(16.66% + 20px);
+    height: 2px; background: repeating-linear-gradient(90deg, var(--yellow) 0, var(--yellow) 12px, transparent 12px, transparent 24px);
+    z-index: 0;
+  }
+  .step-card { text-align: center; padding: 0 32px; position: relative; z-index: 1; }
+  .step-num {
+    width: 88px; height: 88px;
+    background: var(--black); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 900; color: var(--yellow);
+    margin: 0 auto 24px;
+    box-shadow: 0 0 0 6px var(--lightgrey), 0 0 0 8px var(--black);
+  }
+  .step-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+  .step-card p { font-size: 14px; color: #666; line-height: 1.65; }
+
+  /* ── TECH DEEP-DIVE ── */
+  .tech-section {
+    padding: 96px 48px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .tech-header { text-align: center; margin-bottom: 56px; }
+  .tech-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .tech-card {
+    border-radius: 16px; overflow: hidden;
+    border: 1.5px solid #ebebeb;
+    display: grid; grid-template-columns: 1fr 1fr; min-height: 240px;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .tech-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,.08); }
+  .tech-card-img { overflow: hidden; }
+  .tech-card-img img { width: 100%; height: 100%; object-fit: cover; }
+  .tech-card-body { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+  .tech-num {
+    width: 40px; height: 40px;
+    background: var(--yellow); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; margin-bottom: 14px;
+  }
+  .tech-card-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; line-height: 1.25; }
+  .tech-card-body p { font-size: 13px; color: #666; line-height: 1.6; }
+
+  /* ── USE CASES ── */
+  .use-cases {
+    background: var(--charcoal);
+    padding: 96px 48px;
+  }
+  .uc-inner { max-width: 1100px; margin: 0 auto; }
+  .uc-inner .tag { display: inline-block; background: rgba(255,210,63,.15); color: var(--yellow); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 14px; }
+  .uc-inner h2 { font-size: clamp(28px,3.5vw,42px); font-weight: 800; color: var(--white); letter-spacing: -.02em; margin-bottom: 12px; }
+  .uc-inner > p { font-size: 16px; color: var(--midgrey); margin-bottom: 48px; max-width: 480px; line-height: 1.6; }
+  .uc-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .uc-card {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px; padding: 28px 20px; text-align: center;
+    transition: all .25s;
+  }
+  .uc-card:hover { background: rgba(255,210,63,.1); border-color: rgba(255,210,63,.3); transform: translateY(-4px); }
+  .uc-icon { font-size: 40px; margin-bottom: 14px; }
+  .uc-card h4 { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .uc-card p { font-size: 12px; color: var(--midgrey); line-height: 1.5; }
+
+  /* ── FAQ ── */
+  .faq-section { padding: 96px 48px; max-width: 800px; margin: 0 auto; }
+  .faq-section .tag-center { display: block; text-align: center; margin-bottom: 14px; }
+  .faq-section h2 { font-size: clamp(26px,3.5vw,40px); font-weight: 800; letter-spacing: -.02em; text-align: center; margin-bottom: 12px; }
+  .faq-section > p { font-size: 16px; color: #666; text-align: center; margin-bottom: 48px; line-height: 1.6; }
+  .faq-list { display: flex; flex-direction: column; gap: 0; }
+  .faq-item { border-bottom: 1.5px solid #ebebeb; }
+  .faq-q {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0; cursor: pointer;
+    font-size: 16px; font-weight: 600;
+    transition: color .2s;
+    gap: 16px;
+  }
+  .faq-q:hover { color: var(--yellow); }
+  .faq-arrow { font-size: 20px; font-weight: 400; color: #888; flex-shrink: 0; transition: transform .3s; }
+  .faq-item.open .faq-arrow { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s ease; font-size: 14px; color: #666; line-height: 1.7; }
+  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 20px; }
+
+  /* ── CTA ── */
+  .cta-banner { background: var(--yellow); padding: 80px 48px; text-align: center; }
+  .cta-banner h2 { font-size: clamp(28px,4vw,48px); font-weight: 800; color: var(--black); letter-spacing: -.02em; margin-bottom: 12px; }
+  .cta-banner p { font-size: 16px; color: #333; margin-bottom: 32px; max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+  .cta-btn { background: var(--black); color: var(--white); border: none; border-radius: 10px; padding: 16px 40px; font-family: var(--font); font-size: 16px; font-weight: 700; cursor: pointer; transition: transform .15s, opacity .2s; }
+  .cta-btn:hover { transform: translateY(-2px); opacity: .9; }
+
+  footer { background: var(--black); border-top: 1px solid #1a1a1a; padding: 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .footer-logo { color: var(--white); font-weight: 700; font-size: 18px; }
+  .footer-logo span { color: var(--yellow); }
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+  .footer-links a { color: #666; text-decoration: none; font-size: 13px; transition: color .2s; }
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-copy { color: #444; font-size: 12px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; } .nav-links { display: none; }
+    .page-hero, .science, .steps-section, .tech-section, .use-cases, .faq-section, .cta-banner { padding-left: 24px; padding-right: 24px; }
+    .science, .tech-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; gap: 40px; }
+    .steps-grid::before { display: none; }
+    .uc-grid { grid-template-columns: 1fr 1fr; }
+    .tech-card { grid-template-columns: 1fr; }
+    .tech-card-img { height: 200px; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">
+  🎉 FREE UK Shipping on Orders Over £30 <span>|</span> ⭐ 4.9/5 from 2,400+ Pet Parents <span>|</span> 🔄 30-Day Money Back Guarantee
+</div>
+
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">🐾</div>
+    <span class="logo-text">pet <span>peeve</span>™</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="how-it-works.html" class="active">How It Works</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='shop.html'">Shop Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="tag">The Science</div>
+  <h1>Why Pet Peeve™<br><span>Actually Works.</span></h1>
+  <p>Two decades of fabric-science packed into one glove. Here's exactly what happens when you put it on.</p>
+</section>
+
+<!-- SCIENCE -->
+<section class="science">
+  <div class="science-text reveal">
+    <span class="tag">Dual Action Technology</span>
+    <h2>Two Forces Working Together at Once</h2>
+    <p>Most pet hair removers use a single mechanism — they either stick to hair or scrape it off. The Pet Peeve Glove does both simultaneously, which is why it removes up to 3× more hair per stroke than conventional solutions.</p>
+    <p>The outer mesh surface generates static electricity as you rub, attracting hair electrostatically. The moment hair is lifted from the surface, the fine micro-bristles catch and roll it into bundles for easy disposal. All while being completely gentle on your fabrics.</p>
+  </div>
+  <div class="science-img reveal">
+    <img src="features.png" alt="Dual action technology diagram">
+  </div>
+</section>
+
+<!-- HOW TO USE: STEPS -->
+<section class="steps-section">
+  <div class="steps-inner">
+    <div class="steps-header reveal">
+      <span class="tag-center">Step-by-Step</span>
+      <h2>Ready in 10 Seconds Flat.</h2>
+      <p>No special technique required. Slip it on and you're already cleaning better than any lint roller.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <h3>Slip On the Glove</h3>
+        <p>Slide your hand through the elastic strap. It fits any hand size and stays secure while you work. No adjusting needed.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">2</div>
+        <h3>Rub Back & Forth</h3>
+        <p>Use the flat mesh surface against any fabric. Rub in short, overlapping strokes. Feel the static build instantly — hair starts lifting right away.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">3</div>
+        <h3>Peel & Dispose</h3>
+        <p>Hair rolls into neat strips as you work. Peel them off, toss them, and you're done. Rinse the glove under water and it's ready to go again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY DEEP DIVE -->
+<section class="tech-section">
+  <div class="tech-header reveal">
+    <span class="tag-center">Deep Dive</span>
+    <h2 style="font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px;">The Tech Behind the Glove</h2>
+    <p style="font-size:16px;color:#666;max-width:480px;margin:0 auto;line-height:1.6;">Two distinct systems engineered to tackle pet hair from every angle.</p>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-card reveal">
+      <div class="tech-card-img">
+        <img src="features.png" alt="Electrostatic technology">
+      </div>
+      <div class="tech-card-body">
+        <div class="tech-num">⚡</div>
+        <h3>Electrostatic Technology</h3>
+        <p>The high-density mesh generates triboelectric charge — static electricity produced through friction. This charge reaches deep into fabric fibres to pull hair out at the root level, where vacuum cleaners can't reach.</p>
+      </div>
+    </div>
+    <div class="tech-card reveal">
+      <div class="tech-card-img">
+        <img src="lifestyle2.png" alt="Directional brushes">
+      </div>
+      <div class="tech-card-body">
+        <div class="tech-num">🔄</div>
+        <h3>Dual Directional Brushes</h3>
+        <p>Micro-bristles angled in opposing directions work on both forward and backward strokes. As hair lifts, these bristles catch and automatically roll it into visible strips — making removal fast, satisfying, and complete.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="use-cases">
+  <div class="uc-inner">
+    <span class="tag reveal">Works Everywhere</span>
+    <h2 class="reveal">One Glove, Every Surface.</h2>
+    <p class="reveal">Wherever your pet decides to leave their mark, Pet Peeve™ has it covered.</p>
+    <div class="uc-grid">
+      <div class="uc-card reveal">
+        <div class="uc-icon">🛋️</div>
+        <h4>Sofas & Armchairs</h4>
+        <p>Deep-woven fur lifted in seconds. Works on velvet, linen, and microfibre.</p>
+      </div>
+      <div class="uc-card reveal">
+        <div class="uc-icon">🚗</div>
+        <h4>Car Seats</h4>
+        <p>Stubborn pet hair on upholstery and carpeted floors — gone in one pass.</p>
+      </div>
+      <div class="uc-card reveal">
+        <div class="uc-icon">👕</div>
+        <h4>Clothing</h4>
+        <p>Safe on wool, cotton, and blends. Leaves clothes spotless before you leave the house.</p>
+      </div>
+      <div class="uc-card reveal">
+        <div class="uc-icon">🛏️</div>
+        <h4>Bedding & Blankets</h4>
+        <p>Clean bedding without the sneezing. Gentle enough for fine cotton and linen.</p>
+      </div>
+      <div class="uc-card reveal">
+        <div class="uc-icon">🐾</div>
+        <h4>Pet Grooming</h4>
+        <p>Use directly on your pet — gentle massage that loosens loose fur before it hits your furniture.</p>
+      </div>
+      <div class="uc-card reveal">
+        <div class="uc-icon">🪑</div>
+        <h4>Office Chairs</h4>
+        <p>Mesh and fabric office chairs cleaned in under a minute. Professional, always.</p>
+      </div>
+      <div class="uc-card reveal">
+        <div class="uc-icon">🧳</div>
+        <h4>Travel Bags</h4>
+        <p>Compact enough to pack. Use it on the go — hotel rooms, Airbnbs, friends' houses.</p>
+      </div>
+      <div class="uc-card reveal">
+        <div class="uc-icon">🏠</div>
+        <h4>Stairs & Carpets</h4>
+        <p>Run it along carpet fibres to roll up embedded hair that vacuums always miss.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <span class="tag-center">FAQs</span>
+  <h2>Got Questions?</h2>
+  <p>Everything you need to know before you put on the glove.</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Does it work on short cat hair as well as long dog fur? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Absolutely. The electrostatic charge lifts hair of any length. Short cat hair — which tends to embed deeply — is actually where the glove really shines, since static reaches into fibres where physical brushes can't.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Will it scratch or damage my furniture? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">No. The glove surface is made from a soft, high-density mesh with no hard components. It's been tested on velvet, suede, leather, linen, and microfibre — all without any surface damage.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I clean the glove after use? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Simply peel off the collected hair rolls and rinse the glove under cold or warm water. Allow it to air dry — usually 20–30 minutes. Do not tumble dry. It can also be hand-washed with mild soap for a deeper clean.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How long does the glove last? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">With normal use (a few times per week) and proper care, a Pet Peeve Glove lasts 12–18 months. Unlike lint rollers, there are no parts to replace — it's one sustainable purchase.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I use it directly on my pet? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Yes! The mesh surface is gentle enough to use as a grooming glove. Many customers use it to collect loose fur during shedding season before it ever reaches their furniture. Most pets actually enjoy the sensation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Does it work on human hair too? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Yes — it works on all types of hair and lint. Many customers use it to clean hairbrushes, remove hair from bathroom rugs, and refresh clothes after a long day.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <h2>Ready to Try It?</h2>
+  <p>Join 2,400+ pet parents who cleaned up their homes for good.</p>
+  <button class="cta-btn" onclick="location.href='shop.html'">Shop the Glove — £24.99</button>
+</section>
+
+<footer>
+  <div class="footer-logo">pet <span>peeve</span>™</div>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li>
+    <li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Pet Peeve™. All rights reserved.</span>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    item.classList.toggle('open');
+  }
+  const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
